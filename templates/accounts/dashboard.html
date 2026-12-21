@@ -1,0 +1,172 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-container {
+        padding: 20px 0;
+    }
+
+    .welcome {
+        margin-bottom: 30px;
+    }
+
+    .welcome h1 {
+        font-size: 30px;
+        margin-bottom: 10px;
+        color: #172554;
+    }
+
+    .welcome p {
+        color: #64748b;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 22px;
+    }
+
+    .card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+    .card {
+        height: 100%;
+        background: white;
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .card .icon {
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .card h3 {
+        color: #1e40af;
+        margin-bottom: 10px;
+    }
+
+    .card p {
+        color: #64748b;
+        line-height: 1.5;
+    }
+
+    .profile {
+        background: white;
+        margin-top: 30px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .profile h2 {
+        margin-bottom: 15px;
+        color: #102447;
+    }
+
+    .profile p {
+        margin: 12px 0;
+        color: #475569;
+    }
+
+    @media (max-width: 600px) {
+        .welcome h1 {
+            font-size: 25px;
+        }
+
+        .profile {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <section class="welcome">
+        <h1>
+            Welcome, {{ request.user.first_name|default:request.user.username }}! 👋
+        </h1>
+
+        <p>Welcome to your personal fitness dashboard.</p>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <div class="icon">🏋️</div>
+            <h3>My Workouts</h3>
+            <p>View your workouts and exercise activities.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📅</div>
+            <h3>Training Sessions</h3>
+            <p>Keep track of your training schedule.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📈</div>
+            <h3>My Progress</h3>
+            <p>Monitor your fitness progress and achievements.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💳</div>
+            <h3>Membership</h3>
+            <p>Explore and manage your membership details.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">👨‍🏫</div>
+            <h3>My Coach</h3>
+            <p>Stay connected with your fitness coach.</p>
+        </div>
+
+        <a href="{% url 'profile' %}" class="card-link">
+            <div class="card">
+                <div class="icon">👤</div>
+                <h3>My Profile</h3>
+                <p>View your account information.</p>
+            </div>
+        </a>
+
+    </section>
+
+    <section class="profile">
+        <h2>Account Information</h2>
+
+        <p>
+            <strong>Username:</strong>
+            {{ request.user.username }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ request.user.email }}
+        </p>
+
+        <p>
+            <strong>Role:</strong>
+            {{ request.user.get_role_display }}
+        </p>
+    </section>
+
+</div>
+
+{% endblock %}

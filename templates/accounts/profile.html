@@ -1,0 +1,133 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-container {
+        max-width: 750px;
+        margin: 20px auto;
+        background: white;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .profile-container h1 {
+        color: #102a43;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .profile-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .detail {
+        background: #f4f7fb;
+        padding: 15px;
+        border-radius: 7px;
+        color: #475569;
+        overflow-wrap: anywhere;
+    }
+
+    .detail strong {
+        display: block;
+        color: #1e40af;
+        margin-bottom: 7px;
+    }
+
+    .section-title {
+        margin: 25px 0 15px;
+        color: #102a43;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 12px 22px;
+        background: #1e40af;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+    }
+
+    @media (max-width: 600px) {
+        .profile-container { padding: 22px; }
+        .profile-details { grid-template-columns: 1fr; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <h1>My Profile</h1>
+
+    <h3 class="section-title">Account Details</h3>
+
+    <div class="profile-details">
+        <div class="detail">
+            <strong>Username</strong>
+            {{ request.user.username }}
+        </div>
+
+        <div class="detail">
+            <strong>First Name</strong>
+            {{ request.user.first_name|default:"Not provided" }}
+        </div>
+
+        <div class="detail">
+            <strong>Last Name</strong>
+            {{ request.user.last_name|default:"Not provided" }}
+        </div>
+
+        <div class="detail">
+            <strong>Email</strong>
+            {{ request.user.email }}
+        </div>
+
+        <div class="detail">
+            <strong>Phone</strong>
+            {{ request.user.phone|default:"Not provided" }}
+        </div>
+
+        <div class="detail">
+            <strong>Role</strong>
+            {{ request.user.get_role_display }}
+        </div>
+    </div>
+
+    {% if athlete_profile %}
+        <h3 class="section-title">Athlete Details</h3>
+
+        <div class="profile-details">
+            <div class="detail">
+                <strong>Height</strong>
+                {{ athlete_profile.height|default:"Not provided" }} cm
+            </div>
+
+            <div class="detail">
+                <strong>Weight</strong>
+                {{ athlete_profile.weight|default:"Not provided" }} kg
+            </div>
+
+            <div class="detail">
+                <strong>Fitness Goal</strong>
+                {{ athlete_profile.get_fitness_goal_display|default:"Not provided" }}
+            </div>
+
+            <div class="detail">
+                <strong>Experience Level</strong>
+                {{ athlete_profile.get_experience_level_display|default:"Not provided" }}
+            </div>
+        </div>
+    {% endif %}
+
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        Back to Dashboard
+    </a>
+</div>
+{% endblock %}
