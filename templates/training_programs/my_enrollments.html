@@ -1,0 +1,156 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Enrollments | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .enrollment-container {
+        padding: 50px 8%;
+        min-height: 500px;
+    }
+
+    .enrollment-heading {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .enrollment-heading h1 {
+        color: #102447;
+        font-size: 36px;
+    }
+
+    .enrollment-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+    }
+
+    .enrollment-card {
+        background: white;
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .enrollment-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .enrollment-card h3 {
+        color: #1e40af;
+    }
+
+    .enrollment-card p {
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 20px;
+        background: #dcfce7;
+        color: #166534;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .completed {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .view-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: #1e40af;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 40px;
+        color: #64748b;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="enrollment-container">
+
+    <div class="enrollment-heading">
+        <h1>My Enrollments</h1>
+        <p>Track all your enrolled training programs.</p>
+    </div>
+
+    <div class="enrollment-grid">
+
+        {% for enrollment in enrollments %}
+
+        <div class="enrollment-card">
+
+            <h3>{{ enrollment.program.title }}</h3>
+
+            <p>
+                {{ enrollment.program.description|truncatewords:20 }}
+            </p>
+
+            <p>
+                <strong>Coach:</strong>
+                {{ enrollment.program.coach }}
+            </p>
+
+            <p>
+                <strong>Duration:</strong>
+                {{ enrollment.program.duration_weeks }} Weeks
+            </p>
+
+            <p>
+                <strong>Enrolled Date:</strong>
+                {{ enrollment.assigned_date }}
+            </p>
+
+            {% if enrollment.is_completed %}
+                <span class="status completed">
+                    Completed
+                </span>
+            {% else %}
+                <span class="status">
+                    In Progress
+                </span>
+            {% endif %}
+
+            <br>
+
+            <a href="{% url 'training_programs:program_detail' enrollment.program.pk %}"
+               class="view-btn">
+                View Program
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-message">
+            <h3>No Enrollments Yet!</h3>
+            <p>You have not enrolled in any training program.</p>
+
+            <a href="{% url 'training_programs:program_list' %}"
+               class="view-btn">
+                Explore Programs
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -2,11 +2,18 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}Cuspis Athlete Hub{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
         * {
@@ -17,13 +24,15 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f4f7fb;
+            background: #f8fafc;
             color: #1e293b;
         }
 
-        nav {
-            background: #102a43;
-            padding: 18px 7%;
+        /* NAVBAR */
+
+        .navbar {
+            background: #102447;
+            padding: 16px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -31,101 +40,237 @@
             gap: 15px;
         }
 
-        nav h2 {
+        .logo {
             color: white;
+            font-size: 23px;
+            font-weight: bold;
+            text-decoration: none;
+            white-space: nowrap;
         }
 
-        nav a {
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .nav-links a {
             color: white;
             text-decoration: none;
-            margin-left: 18px;
             font-size: 14px;
+            transition: 0.3s;
         }
 
-        nav a:hover {
+        .nav-links a:hover {
             color: #60a5fa;
         }
 
-        main {
-            min-height: 75vh;
-            padding: 35px 7%;
+        .nav-btn {
+            background: #2563eb;
+            padding: 9px 16px;
+            border-radius: 6px;
         }
+
+        .nav-btn:hover {
+            background: #1d4ed8;
+            color: white !important;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            min-height: 65vh;
+        }
+
+        /* MESSAGES */
+
+        .message-container {
+            padding: 15px 6%;
+        }
+
+        /* FOOTER */
 
         footer {
-            background: #102a43;
+            background: #102447;
             color: white;
+            padding: 40px 6%;
             text-align: center;
-            padding: 20px;
+            margin-top: 40px;
         }
 
-        .messages {
-            margin-bottom: 20px;
+        footer h3 {
+            margin-bottom: 12px;
         }
 
-        .message {
-            background: #dbeafe;
-            color: #1e40af;
-            padding: 12px;
-            border-radius: 6px;
+        footer p {
+            color: #cbd5e1;
             margin-bottom: 8px;
         }
 
-        @media (max-width: 600px) {
-            nav {
+        .footer-bottom {
+            margin-top: 20px;
+            border-top: 1px solid #334155;
+            padding-top: 18px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .navbar {
                 flex-direction: column;
-                align-items: flex-start;
+                padding: 18px 5%;
             }
 
-            nav a {
-                margin: 0 12px 0 0;
-                display: inline-block;
-                padding-top: 10px;
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
             }
 
-            main {
-                padding: 25px 5%;
+            .nav-links a {
+                font-size: 13px;
             }
         }
+
     </style>
 
     {% block extra_css %}{% endblock %}
+
 </head>
 
 <body>
 
-    <nav>
-        <h2>Cuspis Athlete Hub</h2>
+    <!-- NAVBAR -->
 
-        <div>
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+            <i class="fa-solid fa-dumbbell"></i>
+            Cuspis Athlete Hub
+        </a>
+
+        <div class="nav-links">
+
             <a href="{% url 'home' %}">Home</a>
 
+            <a href="{% url 'about' %}">About</a>
+
+            <a href="{% url 'programs' %}">Training Programs</a>
+
+            <a href="{% url 'fitness_classes' %}">Fitness Classes</a>
+
+            <a href="{% url 'coaches' %}">Coaches</a>
+
+            <a href="{% url 'contact' %}">Contact</a>
+
             {% if user.is_authenticated %}
+
                 <a href="{% url 'dashboard' %}">Dashboard</a>
+
                 <a href="{% url 'profile' %}">Profile</a>
-                <a href="{% url 'logout' %}">Logout</a>
+
+                {% if user.role == 'COACH' %}
+
+                    <a href="{% url 'training_programs:coach_enrollments' %}">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Athlete Progress
+                    </a>
+
+                {% endif %}
+
+                {% if user.role == 'ATHLETE' %}
+
+                    <a href="{% url 'training_programs:my_enrollments' %}">
+                        My Enrollments
+                    </a>
+
+                {% endif %}
+
+                <a href="{% url 'logout' %}" class="nav-btn">
+                    Logout
+                </a>
+
             {% else %}
-                <a href="{% url 'login' %}">Login</a>
-                <a href="{% url 'register' %}">Register</a>
+
+                <a href="{% url 'login' %}" class="nav-btn">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}" class="nav-btn">
+                    Register
+                </a>
+
             {% endif %}
+
         </div>
+
     </nav>
 
+    <!-- DJANGO MESSAGES -->
+
+    {% if messages %}
+
+        <div class="message-container">
+
+            {% for message in messages %}
+
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show"
+                     role="alert">
+
+                    {{ message }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+    <!-- PAGE CONTENT -->
+
     <main>
-        {% if messages %}
-            <div class="messages">
-                {% for message in messages %}
-                    <div class="message">{{ message }}</div>
-                {% endfor %}
-            </div>
-        {% endif %}
 
         {% block content %}
         {% endblock %}
+
     </main>
 
+    <!-- FOOTER -->
+
     <footer>
-        <p>&copy; 2026 Cuspis Athlete Hub. All Rights Reserved.</p>
+
+        <h3>
+            <i class="fa-solid fa-dumbbell"></i>
+            Cuspis Athlete Hub
+        </h3>
+
+        <p>
+            Your Fitness Journey, Our Commitment.
+        </p>
+
+        <p>
+            Train Hard | Stay Fit | Achieve More
+        </p>
+
+        <div class="footer-bottom">
+
+            © 2026 Cuspis Athlete Hub.
+            All Rights Reserved.
+
+        </div>
+
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
 
     {% block extra_js %}{% endblock %}
 

@@ -67,6 +67,7 @@
     .section h2 {
         font-size: 32px;
         margin-bottom: 15px;
+        color: #102447;
     }
 
     .section-intro {
@@ -106,6 +107,75 @@
         font-size: 38px;
     }
 
+    /* TRAINING PROGRAMS */
+
+    .program-section {
+        padding: 65px 0;
+        text-align: center;
+        background: #f8fafc;
+    }
+
+    .program-section h2 {
+        font-size: 32px;
+        color: #102447;
+        margin-bottom: 15px;
+    }
+
+    .program-card {
+        background: white;
+        padding: 30px 22px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        text-align: left;
+        transition: transform 0.3s ease;
+    }
+
+    .program-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .program-card h3 {
+        color: #1e40af;
+        margin: 15px 0;
+    }
+
+    .program-card p {
+        color: #64748b;
+        line-height: 1.6;
+        margin-bottom: 10px;
+    }
+
+    .program-link {
+        display: inline-block;
+        margin-top: 15px;
+        color: #2563eb;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .program-link:hover {
+        color: #1e40af;
+    }
+
+    /* CALL TO ACTION */
+
+    .cta-section {
+        padding: 65px 8%;
+        text-align: center;
+        background: linear-gradient(120deg, #102447, #1e40af);
+        color: white;
+    }
+
+    .cta-section h2 {
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .cta-section p {
+        margin-bottom: 25px;
+        color: #dbeafe;
+    }
+
     @media (max-width: 650px) {
         .hero {
             min-height: 450px;
@@ -121,7 +191,8 @@
             font-size: 16px;
         }
 
-        .section h2 {
+        .section h2,
+        .program-section h2 {
             font-size: 27px;
         }
 
@@ -132,9 +203,15 @@
 </style>
 {% endblock %}
 
+
 {% block content %}
 
+<!-- =====================================
+     HERO SECTION
+===================================== -->
+
 <section class="hero">
+
     <div class="hero-content">
 
         <h1>
@@ -148,13 +225,17 @@
         </p>
 
         {% if user.is_authenticated %}
+
             <a href="{% url 'dashboard' %}" class="btn">
                 Go to Dashboard
             </a>
+
         {% else %}
+
             <a href="{% url 'register' %}" class="btn">
                 Get Started
             </a>
+
         {% endif %}
 
         <a href="#features" class="btn btn-outline">
@@ -162,7 +243,13 @@
         </a>
 
     </div>
+
 </section>
+
+
+<!-- =====================================
+     FEATURES SECTION
+===================================== -->
 
 <section class="section" id="features">
 
@@ -175,60 +262,180 @@
     <div class="features">
 
         <div class="feature-card">
+
             <div class="feature-icon">🏋️</div>
+
             <h3>Workout Management</h3>
+
             <p>
                 Access structured workouts and exercises
                 designed for your fitness goals.
             </p>
+
         </div>
 
+
         <div class="feature-card">
+
             <div class="feature-icon">👨‍🏫</div>
+
             <h3>Expert Coaches</h3>
+
             <p>
                 Connect with coaches and receive
                 professional fitness guidance.
             </p>
+
         </div>
 
+
         <div class="feature-card">
+
             <div class="feature-icon">📅</div>
+
             <h3>Training Sessions</h3>
+
             <p>
                 Manage your training schedule and keep
                 track of upcoming sessions.
             </p>
+
         </div>
 
+
         <div class="feature-card">
+
             <div class="feature-icon">📈</div>
+
             <h3>Progress Tracking</h3>
+
             <p>
                 Monitor your fitness journey and
                 celebrate your achievements.
             </p>
+
         </div>
 
+
         <div class="feature-card">
+
             <div class="feature-icon">💳</div>
+
             <h3>Membership Plans</h3>
+
             <p>
                 Explore membership options that support
                 your fitness journey.
             </p>
+
         </div>
 
+
         <div class="feature-card">
+
             <div class="feature-icon">🎯</div>
+
             <h3>Personal Goals</h3>
+
             <p>
                 Set fitness targets and work consistently
                 towards achieving them.
             </p>
+
         </div>
 
     </div>
+
+</section>
+
+
+<!-- =====================================
+     TRAINING PROGRAMS SECTION
+===================================== -->
+
+<section class="program-section" id="programs">
+
+    <h2>Our Training Programs</h2>
+
+    <p class="section-intro">
+        Choose the right program and start your fitness journey.
+    </p>
+
+    <div class="features">
+
+        {% for program in programs %}
+
+            <div class="program-card">
+
+                <div class="feature-icon">💪</div>
+
+                <h3>{{ program.title }}</h3>
+
+                <p>
+                    {{ program.description|truncatewords:20 }}
+                </p>
+
+                <p>
+                    <strong>Duration:</strong>
+                    {{ program.duration_weeks }} Weeks
+                </p>
+
+                <p>
+                    <strong>Level:</strong>
+                    {{ program.get_difficulty_level_display }}
+                </p>
+
+                <a href="{% url 'training_programs:program_detail' program.pk %}"
+                   class="program-link">
+
+                    View Details →
+
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p>
+                No training programs available yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     CALL TO ACTION SECTION
+===================================== -->
+
+<section class="cta-section">
+
+    <h2>Start Your Fitness Journey Today!</h2>
+
+    <p>
+        Take the first step towards a healthier and stronger lifestyle.
+    </p>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'dashboard' %}" class="btn">
+            Visit Dashboard
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'register' %}" class="btn">
+            Join Now
+        </a>
+
+        <a href="{% url 'login' %}" class="btn btn-outline">
+            Login
+        </a>
+
+    {% endif %}
 
 </section>
 

@@ -1,0 +1,171 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-header {
+        background: linear-gradient(120deg, #102447, #1e40af);
+        color: white;
+        padding: 55px 20px;
+        text-align: center;
+        border-radius: 12px;
+        margin-bottom: 40px;
+    }
+
+    .contact-header h1 {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .contact-header p {
+        color: #dbeafe;
+        line-height: 1.7;
+    }
+
+    .contact-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+    }
+
+    .contact-info, .contact-form {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.07);
+    }
+
+    .contact-info h2, .contact-form h2 {
+        color: #1e40af;
+        margin-bottom: 22px;
+    }
+
+    .info-item {
+        margin-bottom: 22px;
+        line-height: 1.7;
+        color: #475569;
+    }
+
+    .info-item strong {
+        color: #102447;
+    }
+
+    .contact-form label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: bold;
+        color: #334155;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        margin-bottom: 18px;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
+
+    .contact-form textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .contact-form button {
+        background: #1e40af;
+        color: white;
+        border: none;
+        padding: 13px 25px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .contact-form button:hover {
+        background: #102447;
+    }
+
+    @media(max-width: 600px) {
+        .contact-header h1 {
+            font-size: 29px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-header">
+    <h1>Contact Us</h1>
+
+    <p>
+        Have questions about our platform or training programs?
+        We would love to hear from you.
+    </p>
+</section>
+
+<section class="contact-container">
+
+    <div class="contact-info">
+
+        <h2>Get In Touch</h2>
+
+        <div class="info-item">
+            <strong>📍 Address</strong>
+            <p>Contact our team for location details.</p>
+        </div>
+
+        <div class="info-item">
+            <strong>📧 Email</strong>
+            <p>support@cuspisathletehub.com</p>
+        </div>
+
+        <div class="info-item">
+            <strong>📞 Phone</strong>
+            <p>Contact number will be updated soon.</p>
+        </div>
+
+        <div class="info-item">
+            <strong>🕒 Working Hours</strong>
+            <p>Monday - Saturday</p>
+        </div>
+
+    </div>
+
+    <div class="contact-form">
+
+        <h2>Send Us a Message</h2>
+
+        <form method="get" action="mailto:support@cuspisathletehub.com"
+              enctype="text/plain">
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your name" required>
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject"
+                   placeholder="Enter subject" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message"
+                      placeholder="Write your message..."
+                      required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

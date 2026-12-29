@@ -1,0 +1,156 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Our Coaches | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .coach-header {
+        background: linear-gradient(120deg, #102447, #1e40af);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+        border-radius: 12px;
+        margin-bottom: 40px;
+    }
+
+    .coach-header h1 {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .coach-header p {
+        color: #dbeafe;
+        line-height: 1.7;
+    }
+
+    .coach-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 25px;
+    }
+
+    .coach-card {
+        background: white;
+        padding: 30px 20px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,.07);
+        transition: .3s;
+    }
+
+    .coach-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .coach-image {
+        width: 115px;
+        height: 115px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 18px;
+        border: 4px solid #dbeafe;
+    }
+
+    .coach-placeholder {
+        width: 115px;
+        height: 115px;
+        border-radius: 50%;
+        background: #dbeafe;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        margin: 0 auto 18px;
+    }
+
+    .coach-card h2 {
+        color: #1e40af;
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    .coach-card p {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .coach-role {
+        display: inline-block;
+        background: #dbeafe;
+        color: #1e40af;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .empty-message {
+        background: white;
+        padding: 35px;
+        text-align: center;
+        border-radius: 12px;
+        color: #64748b;
+    }
+
+    @media(max-width: 600px) {
+        .coach-header h1 {
+            font-size: 29px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="coach-header">
+    <h1>Meet Our Coaches</h1>
+
+    <p>
+        Meet the coaches who help athletes stay motivated
+        and work towards their fitness goals.
+    </p>
+</section>
+
+<section class="coach-grid">
+
+    {% for coach in coaches %}
+
+    <div class="coach-card">
+
+        {% if coach.profile_picture %}
+            <img
+                src="{{ coach.profile_picture.url }}"
+                alt="{{ coach.username }}"
+                class="coach-image"
+            >
+        {% else %}
+            <div class="coach-placeholder">
+                👨‍🏫
+            </div>
+        {% endif %}
+
+        <h2>{{ coach.get_full_name|default:coach.username }}</h2>
+
+        <span class="coach-role">Professional Coach</span>
+
+        {% if coach.phone %}
+            <p><strong>Contact:</strong> {{ coach.phone }}</p>
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-message">
+        <h2>No Coaches Available</h2>
+        <p>Coach profiles will be displayed here soon.</p>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

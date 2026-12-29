@@ -1,0 +1,178 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Athlete Progress | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .coach-container {
+        padding: 50px 7%;
+        min-height: 550px;
+    }
+
+    .coach-heading {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .coach-heading h1 {
+        color: #102447;
+        font-size: 34px;
+    }
+
+    .enrollment-table-wrapper {
+        overflow-x: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 700px;
+    }
+
+    th, td {
+        padding: 16px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+        background: #102447;
+        color: white;
+    }
+
+    td {
+        color: #475569;
+    }
+
+    .status {
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .completed {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .progress {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .update-btn {
+        padding: 9px 15px;
+        background: #1e40af;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .update-btn:hover {
+        background: #102447;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 40px;
+        color: #64748b;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="coach-container">
+
+    <div class="coach-heading">
+        <h1>Athlete Progress Tracking</h1>
+        <p>Manage and track your enrolled athletes.</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <div class="enrollment-table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Athlete</th>
+                    <th>Training Program</th>
+                    <th>Enrolled Date</th>
+                    <th>Progress</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for enrollment in enrollments %}
+
+                <tr>
+                    <td>{{ enrollment.athlete.username }}</td>
+
+                    <td>{{ enrollment.program.title }}</td>
+
+                    <td>{{ enrollment.assigned_date }}</td>
+
+                    <td>
+                        {% if enrollment.is_completed %}
+                            <span class="status completed">
+                                Completed
+                            </span>
+                        {% else %}
+                            <span class="status progress">
+                                In Progress
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <form method="POST"
+                              action="{% url 'training_programs:update_progress' enrollment.id %}">
+
+                            {% csrf_token %}
+
+                            {% if enrollment.is_completed %}
+                                <button type="submit" class="update-btn">
+                                    Mark In Progress
+                                </button>
+                            {% else %}
+                                <button type="submit" class="update-btn">
+                                    Mark Completed
+                                </button>
+                            {% endif %}
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        No athletes have enrolled in your programs yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

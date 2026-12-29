@@ -1,0 +1,148 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Workout Management | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .workout-container {
+        padding: 50px 8%;
+        min-height: 70vh;
+    }
+
+    .workout-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .workout-header h2 {
+        color: #102447;
+        font-weight: 700;
+    }
+
+    .create-btn {
+        background: #1e40af;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .create-btn:hover {
+        background: #102447;
+        color: white;
+    }
+
+    .workout-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+    }
+
+    .workout-card {
+        background: white;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        border: 1px solid #eee;
+    }
+
+    .workout-card h4 {
+        color: #102447;
+        font-weight: 700;
+    }
+
+    .workout-card p {
+        color: #555;
+        margin: 10px 0;
+    }
+
+    .view-btn {
+        display: inline-block;
+        background: #1e40af;
+        color: white;
+        padding: 9px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-top: 12px;
+    }
+
+    .view-btn:hover {
+        background: #102447;
+        color: white;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 40px;
+        background: #f8f9fa;
+        border-radius: 12px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="workout-container">
+
+    <div class="workout-header">
+        <h2>Workout Management</h2>
+
+        {% if user.role == 'COACH' %}
+        <a href="{% url 'workouts:create_workout' %}" class="create-btn">
+            + Create Workout
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="workout-grid">
+
+        {% for workout in workouts %}
+
+        <div class="workout-card">
+
+            <h4>{{ workout.title }}</h4>
+
+            <p>{{ workout.description|default:"No description available." }}</p>
+
+            <p>
+                <strong>Category:</strong> {{ workout.get_category_display }}
+            </p>
+
+            <p>
+                <strong>Duration:</strong> {{ workout.duration_minutes }} Minutes
+            </p>
+
+            <p>
+                <strong>Program:</strong> {{ workout.training_program.title }}
+            </p>
+
+            <p>
+                <strong>Exercises:</strong> {{ workout.exercises.count }}
+            </p>
+
+            <a href="{% url 'workouts:workout_detail' workout.pk %}"
+               class="view-btn">
+                View Details →
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-message">
+            <h4>No Workouts Available</h4>
+            <p>No workouts have been created yet.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

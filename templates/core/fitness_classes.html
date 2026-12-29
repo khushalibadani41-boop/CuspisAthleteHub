@@ -1,0 +1,190 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Fitness Classes | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .fitness-header {
+        background: linear-gradient(120deg, #102447, #1e40af);
+        color: white;
+        text-align: center;
+        padding: 60px 20px;
+        border-radius: 12px;
+        margin-bottom: 40px;
+    }
+
+    .fitness-header h1 {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .fitness-header p {
+    color: #dbeafe;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 0 10px;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: break-word;
+}
+
+    .class-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 25px;
+    }
+
+    .class-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px 22px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,.07);
+        transition: .3s;
+    }
+
+    .class-card:hover {
+        transform: translateY(-6px);
+    }
+
+    .class-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .class-card h2 {
+        color: #1e40af;
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .class-card p {
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .join-section {
+        margin-top: 45px;
+        background: #dbeafe;
+        padding: 35px 20px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .join-section h2 {
+        color: #102447;
+        margin-bottom: 12px;
+    }
+
+    .join-section p {
+        color: #475569;
+        margin-bottom: 20px;
+    }
+
+    .join-btn {
+        display: inline-block;
+        background: #1e40af;
+        color: white;
+        padding: 13px 25px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .join-btn:hover {
+        background: #102447;
+    }
+
+    @media(max-width: 600px) {
+        .fitness-header h1 {
+            font-size: 29px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="fitness-header">
+    <h1>Our Fitness Classes</h1>
+
+    <p>
+        Discover fitness activities designed to improve
+        your strength, endurance, flexibility and overall health.
+    </p>
+</section>
+
+<section class="class-grid">
+
+    <div class="class-card">
+        <div class="class-icon">🏋️</div>
+        <h2>Strength Training</h2>
+        <p>
+            Build muscle strength and improve physical
+            performance through structured exercises.
+        </p>
+    </div>
+
+    <div class="class-card">
+        <div class="class-icon">🏃</div>
+        <h2>Cardio Training</h2>
+        <p>
+            Improve heart health, stamina and endurance
+            with cardiovascular exercises.
+        </p>
+    </div>
+
+    <div class="class-card">
+        <div class="class-icon">🧘</div>
+        <h2>Yoga & Flexibility</h2>
+        <p>
+            Improve flexibility, balance and relaxation
+            through yoga and stretching activities.
+        </p>
+    </div>
+
+    <div class="class-card">
+        <div class="class-icon">🥊</div>
+        <h2>Boxing Fitness</h2>
+        <p>
+            Develop coordination, stamina and fitness
+            through boxing-inspired workouts.
+        </p>
+    </div>
+
+    <div class="class-card">
+        <div class="class-icon">🤸</div>
+        <h2>Functional Training</h2>
+        <p>
+            Improve everyday movement, stability
+            and overall body coordination.
+        </p>
+    </div>
+
+    <div class="class-card">
+        <div class="class-icon">🚴</div>
+        <h2>Endurance Training</h2>
+        <p>
+            Develop stamina and maintain consistent
+            physical performance.
+        </p>
+    </div>
+
+</section>
+
+<section class="join-section">
+    <h2>Ready to Start Your Fitness Journey?</h2>
+
+    <p>
+        Register with Cuspis Athlete Hub and explore
+        your fitness opportunities.
+    </p>
+
+    <a href="{% url 'register' %}" class="join-btn">
+        Register Now
+    </a>
+</section>
+
+{% endblock %}

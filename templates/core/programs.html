@@ -1,0 +1,149 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Training Programs | Cuspis Athlete Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        background: linear-gradient(120deg, #102447, #1e40af);
+        color: white;
+        text-align: center;
+        padding: 55px 20px;
+        border-radius: 12px;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+        margin-bottom: 12px;
+    }
+
+    .page-header p {
+        color: #dbeafe;
+        line-height: 1.6;
+    }
+
+    .program-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+    }
+
+    .program-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.07);
+        transition: .3s;
+    }
+
+    .program-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .program-card h2 {
+        color: #1e40af;
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .program-card p {
+        color: #64748b;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+
+    .program-info {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #e2e8f0;
+        line-height: 2;
+        font-size: 14px;
+    }
+
+    .level {
+        display: inline-block;
+        background: #dbeafe;
+        color: #1e40af;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .empty-message {
+        background: white;
+        padding: 35px;
+        text-align: center;
+        border-radius: 12px;
+        color: #64748b;
+    }
+
+    @media(max-width: 600px) {
+        .page-header h1 {
+            font-size: 28px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>Our Training Programs</h1>
+    <p>
+        Explore our training programs and find the right
+        path to achieve your fitness goals.
+    </p>
+</section>
+
+<section class="program-grid">
+
+    {% for program in programs %}
+
+    <div class="program-card">
+
+        <span class="level">
+            {{ program.get_difficulty_level_display }}
+        </span>
+
+        <h2>{{ program.title }}</h2>
+
+        <p>{{ program.description|truncatewords:30 }}</p>
+
+        <div class="program-info">
+
+            <p>
+                <strong>Duration:</strong>
+                {{ program.duration_weeks }} Weeks
+            </p>
+
+            <p>
+                <strong>Coach:</strong>
+                {{ program.coach.username }}
+            </p>
+
+            {% if program.start_date %}
+            <p>
+                <strong>Start Date:</strong>
+                {{ program.start_date|date:"d M Y" }}
+            </p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-message">
+        <h2>No Training Programs Available</h2>
+        <p>New training programs will be available soon.</p>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}
